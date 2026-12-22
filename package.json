@@ -2,6 +2,8 @@
   "name": "carbon-aim",
   "version": "1.0.0",
   "description": "CARBON — Advanced FPS Aim Trainer, Sensitivity Finder, Telemetry Analysis & 3D Replay Suite",
+  "author": "dioxide-bot <dioxide-bot@users.noreply.github.com>",
+  "homepage": "https://github.com/dioxide-bot/carbon",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
@@ -11,9 +13,9 @@
     "preview": "vite preview --host 127.0.0.1 --port 8080",
     "start": "node server.js",
     "electron:dev": "electron .",
-    "dist:win": "npm run build && electron-builder --win nsis portable",
-    "dist:mac": "npm run build && electron-builder --mac dmg",
-    "dist:linux": "npm run build && electron-builder --linux AppImage"
+    "dist:win": "npm run build && electron-builder --win nsis portable --publish never",
+    "dist:mac": "npm run build && electron-builder --mac dmg --publish never",
+    "dist:linux": "npm run build && electron-builder --linux AppImage --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -25,6 +27,7 @@
   "build": {
     "appId": "com.carbon.aimtrainer",
     "productName": "CARBON",
+    "publish": null,
     "artifactName": "CARBON-${version}-${os}-${arch}.${ext}",
     "directories": {
       "buildResources": "build",

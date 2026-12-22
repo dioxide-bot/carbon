@@ -32,11 +32,13 @@ jobs:
           cp launchers/* instant-pkg/
           chmod +x instant-pkg/Play-CARBON-macOS.command instant-pkg/play-carbon-linux.sh
           cd instant-pkg && zip -r ../CARBON-InstantPlay-NoInstall.zip .
-      - name: Upload Instant-Play ZIP to Release
+      - name: Upload Instant-Play bundle to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
-          files: CARBON-InstantPlay-NoInstall.zip
+          files: |
+            CARBON-InstantPlay-NoInstall.zip
+            instant-pkg/CARBON.html
 
   build-desktop:
     name: Build Desktop (${{ matrix.os_label }})
@@ -48,7 +50,7 @@ jobs:
             os_label: Windows (.exe)
             cmd: npm run dist:win
             files: |
-              release/*.exe
+              release/CARBON-*.exe
           - os: macos-latest
             os_label: macOS (.dmg)
             cmd: npm run dist:mac
