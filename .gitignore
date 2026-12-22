@@ -1,6 +1,9 @@
 node_modules/
 dist/
 dist-single/
+release/
+instant-pkg/
+*.zip
 .env*
 .DS_Store
 *.log

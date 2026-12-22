@@ -2,17 +2,70 @@
   "name": "carbon-aim",
   "version": "1.0.0",
   "description": "CARBON — Advanced FPS Aim Trainer, Sensitivity Finder, Telemetry Analysis & 3D Replay Suite",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "tsc --noEmit && vite build",
     "build:single": "tsc --noEmit && SINGLE_FILE=1 vite build",
     "preview": "vite preview --host 127.0.0.1 --port 8080",
-    "start": "node server.js"
+    "start": "node server.js",
+    "electron:dev": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "dist:mac": "npm run build && electron-builder --mac dmg",
+    "dist:linux": "npm run build && electron-builder --linux AppImage"
   },
   "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
     "typescript": "^5.7.2",
     "vite": "^6.0.6",
     "vite-plugin-singlefile": "^2.0.3"
+  },
+  "build": {
+    "appId": "com.carbon.aimtrainer",
+    "productName": "CARBON",
+    "artifactName": "CARBON-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CARBON"
+    },
+    "portable": {
+      "artifactName": "CARBON-${version}-Windows-Portable.exe"
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "target": ["dmg"],
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "category": "Game",
+      "target": ["AppImage"],
+      "icon": "build/icon.png"
+    }
   }
 }

@@ -2,7 +2,20 @@
 
 **CARBON** (`https://github.com/dioxide-bot/carbon`) is a zero-dependency web recreation of *Oblivity — Find your perfect Sensitivity*, engineered with **Vite**, **strict TypeScript**, **Canvas 2D 3D perspective projection**, **procedural Web Audio synthesis**, and **Vanilla CSS**.
 
-It combines an adaptive multi-round **Sensitivity Finder**, a **3D Aim Trainer** with real-time mouse path visualizers, a **3D Replay & Mistake Timeline Analyzer**, a **12-game Sensitivity & MDH ADS Converter**, and a **Valorant-style 1px Crosshair & Visuals Studio** — runnable locally, deployable as a lightweight Node server, or bundled into a single portable HTML file.
+It combines an adaptive multi-round **Sensitivity Finder**, a **3D Aim Trainer** with real-time mouse path visualizers, a **3D Replay & Mistake Timeline Analyzer**, a **12-game Sensitivity & MDH ADS Converter**, and a **Valorant-style 1px Crosshair & Visuals Studio**.
+
+---
+
+## Download & Play (No Coding Required)
+
+Go to **[GitHub Releases → Latest Release](https://github.com/dioxide-bot/carbon/releases/latest)** and download the build for your system:
+
+| Platform | Download | How to Run |
+| :--- | :--- | :--- |
+| **Windows (Native Desktop)** | `CARBON-1.0.0-Windows-Portable.exe` or `CARBON-1.0.0-win-x64.exe` | Double-click to run (press `F11` for fullscreen) |
+| **macOS (Native Desktop)** | `CARBON-1.0.0-mac-*.dmg` | Open `.dmg` and drag **CARBON** to Applications |
+| **Linux (Native Desktop)** | `CARBON-1.0.0-linux-x86_64.AppImage` | `chmod +x CARBON-*.AppImage && ./CARBON-*.AppImage` |
+| **Instant-Play (All OS, 52 KB)** | `CARBON-v1.0.0-InstantPlay.zip` | Unzip and double-click `Play-CARBON-Windows.bat` (or `CARBON.html`) — runs 100% offline with zero install |
 
 ---
 

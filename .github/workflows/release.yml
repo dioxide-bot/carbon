@@ -1,0 +1,78 @@
+name: Build & Release CARBON Desktop Game
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to attach builds to (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-instant-bundle:
+    name: Package Instant-Play Standalone Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build:single
+      - name: Assemble Instant-Play ZIP
+        run: |
+          mkdir -p instant-pkg
+          cp dist-single/index.html instant-pkg/CARBON.html
+          cp launchers/* instant-pkg/
+          chmod +x instant-pkg/Play-CARBON-macOS.command instant-pkg/play-carbon-linux.sh
+          cd instant-pkg && zip -r ../CARBON-InstantPlay-NoInstall.zip .
+      - name: Upload Instant-Play ZIP to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: CARBON-InstantPlay-NoInstall.zip
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.os_label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            os_label: Windows (.exe)
+            cmd: npm run dist:win
+            files: |
+              release/*.exe
+          - os: macos-latest
+            os_label: macOS (.dmg)
+            cmd: npm run dist:mac
+            files: |
+              release/*.dmg
+          - os: ubuntu-latest
+            os_label: Linux (.AppImage)
+            cmd: npm run dist:linux
+            files: |
+              release/*.AppImage
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build native desktop executable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: ${{ matrix.cmd }}
+      - name: Upload executable to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          files: ${{ matrix.files }}
